@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jiji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="hearts"></canvas>
+
+  <div class="content">
+    <img src="profile.jpg" alt="Profile" class="profile-pic">
+    <h1> jiji </h1>
+    <p>Luv4Chico</p>
+
+    
+    <div class="music">
+      <div class="music-info">
+        <img src="cover.jpg" alt="Song Cover">
+        <div>
+          <strong>sativa</strong><br>
+          <span>jhene aiko</span>
+        </div>
+      </div>
+
+      
+      <div class="controls">
+        <button id="musicBtn">▶</button>
+      </div>
+
+      
+      <div class="progress-container">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progress" value="0" min="0" max="100">
+        <span id="duration">0:00</span>
+      </div>
+
+      
+<div class="volume-container">
+  <span class="volume-icon">♫</span>
+  <input type="range" id="volume" min="0" max="1" step="0.05" value="0.2">
+</div>
+  </div>
+
+  
+  <audio id="bgm" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="hearts.js"></script>
+
+  
+  <script>
+    const music = document.getElementById("bgm");
+    const btn = document.getElementById("musicBtn");
+    const progress = document.getElementById("progress");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+    const volumeSlider = document.getElementById("volume");
+
+    
+    music.volume = 0.2;
+    
+    music.currentTime = 0;
+
+
+    btn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        btn.textContent = "⏸";
+      } else {
+        music.pause();
+        btn.textContent = "▶";
+      }
+    });
+
+    
+    music.addEventListener("timeupdate", () => {
+      const progressPercent = (music.currentTime / music.duration) * 100;
+      progress.value = progressPercent;
+
+      
+      const currentMins = Math.floor(music.currentTime / 60);
+      const currentSecs = Math.floor(music.currentTime % 60).toString().padStart(2, '0');
+      currentTimeEl.textContent = `${currentMins}:${currentSecs}`;
+
+      
+      const durationMins = Math.floor(music.duration / 60);
+      const durationSecs = Math.floor(music.duration % 60).toString().padStart(2, '0');
+      if (!isNaN(durationMins)) {
+        durationEl.textContent = `${durationMins}:${durationSecs}`;
+      }
+    });
+
+    
+    progress.addEventListener("input", () => {
+      const seekTime = (progress.value / 100) * music.duration;
+      music.currentTime = seekTime;
+    });
+
+   
+    volumeSlider.addEventListener("input", () => {
+      music.volume = volumeSlider.value;
+    });
+  </script>
+</body>
+</html>
